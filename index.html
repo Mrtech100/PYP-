@@ -848,6 +848,10 @@
                                 <div class="form-group"><label data-i18n="add.authorLabel">Author</label><input type="text" id="addAuthor" placeholder="Author name" data-i18n-ph="add.authorPh" /></div>
                             </div>
                             <div class="form-row">
+                                <div class="form-group"><label data-i18n="add.illustratorLabel">Illustrator</label><input type="text" id="addIllustrator" placeholder="Illustrator name" data-i18n-ph="add.illustratorPh" /></div>
+                                <div class="form-group"></div>
+                            </div>
+                            <div class="form-row">
                                 <div class="form-group"><label data-i18n="add.isbn13">ISBN-13</label><input type="text" id="addIsbn13" placeholder="978-..." /></div>
                                 <div class="form-group"><label data-i18n="add.isbn10">ISBN-10</label><input type="text" id="addIsbn10" placeholder="..." /></div>
                             </div>
@@ -1552,6 +1556,8 @@
                 'add.titlePh': 'Book title',
                 'add.authorLabel': 'Author',
                 'add.authorPh': 'Author name',
+                'add.illustratorLabel': 'Illustrator',
+                'add.illustratorPh': 'Illustrator name',
                 'add.isbn13': 'ISBN-13',
                 'add.isbn10': 'ISBN-10',
                 'add.publisher': 'Publisher',
@@ -2090,6 +2096,8 @@
                 'add.titlePh': 'عنوان الكتاب',
                 'add.authorLabel': 'المؤلف',
                 'add.authorPh': 'اسم المؤلف',
+                'add.illustratorLabel': 'رسّام الكتاب',
+                'add.illustratorPh': 'اسم رسّام الكتاب',
                 'add.isbn13': 'ISBN-13',
                 'add.isbn10': 'ISBN-10',
                 'add.publisher': 'الناشر',
@@ -3609,6 +3617,7 @@
             const avail = getAvailableCopies(b);
             const parts = [
                 `<strong>${escapeHtml(b.title)}</strong> ${t('common.by')} ${escapeHtml(b.author || t('common.unknown'))}`,
+                `${t('add.illustratorLabel')}: ${escapeHtml(b.illustrator || '-')}`,
                 `${t('view.language')}: ${getLanguageFlag(b.language)} ${escapeHtml(b.language || 'English')}`,
                 `${t('view.isbn')}: ${escapeHtml(b.isbn13 || b.isbn10 || '-')} | ${t('view.gradeLabel')}: ${b.ageLevel ? (t('grade.' + b.ageLevel) || b.ageLevel) : '-'}`,
                 `${t('view.copies')}: ${b.copies} | ${t('view.available')}: ${avail}`,
@@ -3675,6 +3684,10 @@
                         <div class="form-row">
                             <div class="form-group"><label>${t('add.titleLabel')}</label><input type="text" id="editTitle" value="${escapeHtml(b.title)}" /></div>
                             <div class="form-group"><label>${t('add.authorLabel')}</label><input type="text" id="editAuthor" value="${escapeHtml(b.author || '')}" /></div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group"><label>${t('add.illustratorLabel')}</label><input type="text" id="editIllustrator" value="${escapeHtml(b.illustrator || '')}" /></div>
+                            <div class="form-group"></div>
                         </div>
                         <div class="form-row">
                             <div class="form-group"><label>${t('add.isbn13')}</label><input type="text" id="editIsbn13" value="${escapeHtml(b.isbn13 || '')}" /></div>
@@ -3830,6 +3843,7 @@
 
             b.title = title;
             b.author = document.getElementById('editAuthor').value.trim();
+            b.illustrator = document.getElementById('editIllustrator').value.trim();
             b.isbn13 = document.getElementById('editIsbn13').value.trim();
             b.isbn10 = document.getElementById('editIsbn10').value.trim();
             b.publisher = document.getElementById('editPublisher').value.trim();
@@ -4267,6 +4281,7 @@
             const _t = document.getElementById('addTitle'); if (_t) _t.style.borderColor = '';
             document.getElementById('addTitle').value = '';
             document.getElementById('addAuthor').value = '';
+            document.getElementById('addIllustrator').value = '';
             document.getElementById('addIsbn13').value = '';
             document.getElementById('addIsbn10').value = '';
             document.getElementById('addPublisher').value = '';
@@ -4397,7 +4412,7 @@
             }
             const stamp = Date.now();
             data.books.push({
-                id: generateId(), title, author: val('addAuthor'), illustrator: '',
+                id: generateId(), title, author: val('addAuthor'), illustrator: val('addIllustrator'),
                 isbn13: val('addIsbn13'), isbn10: val('addIsbn10'),
                 publisher: val('addPublisher'), publicationDate: val('addPublicationDate'),
                 language: selectedAddLanguage || 'English',
